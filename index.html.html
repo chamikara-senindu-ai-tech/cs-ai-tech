@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS AI TECH🔥🔥</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+        }
+
+        body {
+            /* රතු, කහ, තැඹිලි, දම්, නිල්, කොළ පාට මිශ්‍ර වී චලනය වන පසුබිම */
+            background: linear-gradient(-45deg, #ff0000, #ff7300, #fffb00, #48ff00, #002bff, #7a00ff);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* මුළු තිරයම ආවරණය කරන විනිවිද පෙනෙන (Glassmorphic) ප්‍රධාන ස්ථරය */
+        .full-screen-overlay {
+            width: 100vw;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: rgba(10, 10, 18, 0.56);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: clamp(28px, 5vw, 60px) clamp(20px, 5vw, 48px);
+            text-align: center;
+            position: relative;
+        }
+
+        .content-wrapper {
+            max-width: 960px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeInUp 0.7s ease-out both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 183, 3, 0.16);
+            color: #ffb703;
+            border: 1px solid rgba(255, 183, 3, 0.75);
+            padding: 7px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ffb703;
+            box-shadow: 0 0 10px #ffb703;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.45); opacity: 0.5; }
+        }
+
+        /* මැදට යෙදූ මාතෘකාව සහ නම */
+        h1 {
+            font-size: clamp(38px, 6.5vw, 68px);
+            color: #ffffff;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 28px rgba(255, 183, 3, 0.55), 0 2px 10px rgba(0, 0, 0, 0.6);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+
+        .owner-name {
+            font-size: clamp(20px, 3vw, 28px);
+            color: #ffb703;
+            font-weight: 700;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+        }
+
+        .tagline {
+            font-size: clamp(16px, 2vw, 20px);
+            color: #f0f0f5;
+            margin-bottom: 40px;
+            max-width: 650px;
+            line-height: 1.6;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* සේවාවන් තුන පිළිවෙළට */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .service-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 22px;
+            padding: 28px 22px;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .service-box:hover {
+            transform: translateY(-6px);
+            border-color: #ffb703;
+            background: rgba(255, 255, 255, 0.14);
+            box-shadow: 0 16px 38px rgba(255, 183, 3, 0.2);
+        }
+
+        .service-box .icon {
+            font-size: 38px;
+            margin-bottom: 14px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .service-box:hover .icon {
+            transform: scale(1.12);
+        }
+
+        .service-box h3 {
+            font-size: 21px;
+            color: #ffb703;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .service-box p {
+            font-size: 14.5px;
+            color: #e2e2ea;
+            line-height: 1.55;
+        }
+
+        /* සම්බන්ධ වීමේ බොත්තම් */
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-phone {
+            background: #25D366;
+            color: #051b0e;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+        }
+
+        .btn-phone:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 10px 26px rgba(37, 211, 102, 0.5);
+        }
+
+        .btn-copy {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-copy:hover {
+            background: rgba(255, 255, 255, 0.24);
+            transform: translateY(-2px);
+        }
+
+        .btn-email {
+            background: #ffb703;
+            color: #140e00;
+            box-shadow: 0 6px 20px rgba(255, 183, 3, 0.35);
+        }
+
+        .btn-email:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 10px 26px rgba(255, 183, 3, 0.5);
+        }
+
+        .footer {
+            width: 100%;
+            max-width: 720px;
+            font-size: 13.5px;
+            color: #d4d4dc;
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            padding-top: 20px;
+        }
+
+        .footer span {
+            color: #ffb703;
+            font-weight: 700;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(15, 15, 25, 0.92);
+            color: #ffffff;
+            border: 1px solid #ffb703;
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 100;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ජංගම දුරකථන (Mobile) සඳහා හැඩය ගැලපීම */
+        @media (max-width: 768px) {
+            .services-container {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .service-box {
+                padding: 20px 18px;
+            }
+            .contact-container {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn {
+                width: 100%;
+                max-width: 340px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="full-screen-overlay">
+        <div class="content-wrapper">
+            <div class="welcome-badge">
+                <span class="pulse-dot"></span>
+                Official Web Page
+            </div>
+            
+            <!-- මැදට යෙදූ මාතෘකාව සහ නම -->
+            <h1>CS AI TECH🔥🔥</h1>
+            <div class="owner-name">Chamikara Senindu</div>
+            <p class="tagline">නවීන තාක්ෂණය, කේතකරණය සහ AI විසඳුම් එකම තැනකින්.</p>
+
+            <!-- සේවාවන් කොටස -->
+            <div class="services-container">
+                <div class="service-box">
+                    <div class="icon">💻</div>
+                    <h3>Coding</h3>
+                    <p>වෙබ් අඩවි සහ මෘදුකාංග නිර්මාණ සේවා.</p>
+                </div>
+                <div class="service-box">
+                    <div class="icon">🤖</div>
+                    <h3>AI Tools</h3>
+                    <p>වැඩ කටයුතු පහසු කරවන නවතම AI මෙවලම්.</p>
+                </div>
+                <div class="service-box">
+                    <div class="icon">✨</div>
+                    <h3>AI Creates</h3>
+                    <p>කෘත්‍රිම බුද්ධියෙන් කරන නිර්මාණ.</p>
+                </div>
+            </div>
+
+            <!-- සම්බන්ධ වීමේ බොත්තම් -->
+            <div class="contact-container">
+                <a href="tel:0789086222" class="btn btn-phone">📞 078 908 6222</a>
+                <button type="button" class="btn btn-copy" onclick="copyPhone()">📋 Copy Number</button>
+                <a href="mailto:chamikarasenindu17@gmail.com" class="btn btn-email">✉️ chamikarasenindu17@gmail.com</a>
+            </div>
+
+            <div class="footer">
+                &copy; 2026 <span>CS AI TECH🔥🔥</span> | Created by <span>Chamikara Senindu</span>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="toast">අංකය පිටපත් විය (078 908 6222)</div>
+
+    <script>
+        function copyPhone() {
+            const phone = "0789086222";
+            navigator.clipboard.writeText(phone).then(() => {
+                const toast = document.getElementById("toast");
+                toast.classList.add("show");
+                setTimeout(() => {
+                    toast.classList.remove("show");
+                }, 2400);
+            });
+        }
+    </script>
+
+</body>
+</html>
